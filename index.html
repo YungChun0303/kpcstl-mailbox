@@ -18,6 +18,7 @@
   --s400: #efe5f5; --s400-b: #8156a8;
   --s500: #f9e3e6; --s500-b: #b24a5c;
   --s600: #e2f1f1; --s600-b: #2f8585;
+  --s700: #fbeee0; --s700-b: #c2621f;
   --sY1: #eef0d8; --sY1-b: #7a8a1e; --sY2: #eef0d8; --sY2-b: #7a8a1e;
   --sS: #f3e9e1; --sS-b: #8a5a3c; --sM: #e6e8ee; --sM-b: #4c5873;
 }
@@ -28,7 +29,7 @@
     --danger: #ec8f8f; --danger-soft: #3d2222; --info: #8db8e6; --info-soft: #1d2c3c; --shadow: none;
     --s100: #1c2836; --s100-b: #7fb0e3; --s200: #1c2b20; --s200-b: #7cc58f; --s300: #33291c; --s300-b: #e0a862;
     --s400: #2a2133; --s400-b: #b99ad6; --s500: #342024; --s500-b: #e38c9b; --s600: #1a2d2d; --s600-b: #6cc2c2;
-    --sY1: #2a2d18; --sY1-b: #c3d36a; --sY2: #2a2d18; --sY2-b: #c3d36a; --sS: #2f241d; --sS-b: #d6a585; --sM: #22252d; --sM-b: #9eabc9;
+    --s700: #36281c; --s700-b: #f0a46b; --sY1: #2a2d18; --sY1-b: #c3d36a; --sY2: #2a2d18; --sY2-b: #c3d36a; --sS: #2f241d; --sS-b: #d6a585; --sM: #22252d; --sM-b: #9eabc9;
   }
 }
 :root[data-theme="dark"] {
@@ -37,7 +38,7 @@
   --danger: #ec8f8f; --danger-soft: #3d2222; --info: #8db8e6; --info-soft: #1d2c3c; --shadow: none;
   --s100: #1c2836; --s100-b: #7fb0e3; --s200: #1c2b20; --s200-b: #7cc58f; --s300: #33291c; --s300-b: #e0a862;
   --s400: #2a2133; --s400-b: #b99ad6; --s500: #342024; --s500-b: #e38c9b; --s600: #1a2d2d; --s600-b: #6cc2c2;
-    --sY1: #2a2d18; --sY1-b: #c3d36a; --sY2: #2a2d18; --sY2-b: #c3d36a; --sS: #2f241d; --sS-b: #d6a585; --sM: #22252d; --sM-b: #9eabc9;
+    --s700: #36281c; --s700-b: #f0a46b; --sY1: #2a2d18; --sY1-b: #c3d36a; --sY2: #2a2d18; --sY2-b: #c3d36a; --sS: #2f241d; --sS-b: #d6a585; --sM: #22252d; --sM-b: #9eabc9;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -141,6 +142,7 @@ textarea { min-height: 64px; resize: vertical; }
 .cell.s400 { background: var(--s400); border-left-color: var(--s400-b); }
 .cell.s500 { background: var(--s500); border-left-color: var(--s500-b); }
 .cell.s600 { background: var(--s600); border-left-color: var(--s600-b); }
+.cell.s700 { background: var(--s700); border-left-color: var(--s700-b); }
 .cell.sY1, .cell.sY2 { background: var(--sY1); border-left-color: var(--sY1-b); }
 .cell.sS { background: var(--sS); border-left-color: var(--sS-b); }
 .cell.sM { background: var(--sM); border-left-color: var(--sM-b); }
@@ -221,7 +223,7 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
 <div class="wrap">
   <header>
     <h1>KPC 메일함 배정표</h1>
-    <div class="sub">일반 성도 6모듈 · 대학청년부 2모듈 · Senior · 교역자. 새 번호는 2027년 1월 1일부터 헌금 ID와 메일함 번호로 함께 씁니다</div>
+    <div class="sub">일반 성도 7모듈 · 대학청년부 2모듈 · Senior · 교역자. 새 번호는 2027년 1월 1일부터 헌금 ID와 메일함 번호로 함께 씁니다</div>
     <div class="toolbar">
       <span id="sync" class="chip">불러오는 중…</span>
       <button id="refresh" type="button">새로고침</button>
@@ -273,20 +275,21 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
   var STATUSES = ["사용 중", "Inactive", "빈 칸"];
   var CAB_ROWS = [
     { title: "일반 성도", cabs: ["왼쪽", "가운데", "오른쪽"] },
-    { title: "대학청년부 · Senior · 교역자", cabs: ["청년부", "Senior·교역자"] }
+    { title: "새 캐비닛", cabs: ["새 캐비닛 1", "청년부"] }
   ];
-  // 모듈 하나 = 4열 × 12단 = 48칸
+  // 모듈 하나 = 한 블록 (4열 × 12단 = 48칸). Senior와 교역자는 한 블록을 위 6단 / 아래 6단으로 나눠 씀
   var SERIES_INFO = {
     "100": { name: "100번대", range: "ㄱ (김씨 제외)", cab: "왼쪽", block: "위", general: true },
     "200": { name: "200번대", range: "김", cab: "왼쪽", block: "아래", general: true },
-    "300": { name: "300번대", range: "ㄴ–ㅅ", cab: "가운데", block: "위", general: true },
-    "400": { name: "400번대", range: "ㅇ (이씨 앞)", cab: "가운데", block: "아래", general: true },
-    "500": { name: "500번대", range: "이–정", cab: "오른쪽", block: "위", general: true },
-    "600": { name: "600번대", range: "조–ㅎ", cab: "오른쪽", block: "아래", general: true },
+    "300": { name: "300번대", range: "ㄴ–ㅂ", cab: "가운데", block: "위", general: true },
+    "400": { name: "400번대", range: "ㅅ–ㅇ (이씨 앞)", cab: "가운데", block: "아래", general: true },
+    "500": { name: "500번대", range: "이–임", cab: "오른쪽", block: "위", general: true },
+    "600": { name: "600번대", range: "ㅈ", cab: "오른쪽", block: "아래", general: true },
+    "700": { name: "700번대", range: "ㅊ–ㅎ", cab: "새 캐비닛 1", block: "아래", general: true },
     "Y1": { name: "대학청년부 Y01–Y48", range: "ㄱ–ㅅ", cab: "청년부", block: "위" },
     "Y2": { name: "대학청년부 Y49–Y96", range: "ㅇ–ㅎ", cab: "청년부", block: "아래" },
-    "S": { name: "Senior S01–S48", range: "가나다순", cab: "Senior·교역자", block: "위" },
-    "M": { name: "교역자 M01–M48", range: "가나다순", cab: "Senior·교역자", block: "아래" }
+    "S": { name: "Senior S01–S24", range: "가나다순", cab: "새 캐비닛 1", block: "위 1–6단" },
+    "M": { name: "교역자 M01–M24", range: "가나다순", cab: "새 캐비닛 1", block: "위 7–12단" }
   };
   var ORDER = Object.keys(SERIES_INFO);
   function seriesLabel(k) { var i = SERIES_INFO[k]; return i ? i.name + " · " + i.range : k; }
@@ -313,7 +316,7 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
   }
   function slots() { return (state.data && state.data.slots) || []; }
   function findSlot(id) { var s = slots(); for (var i = 0; i < s.length; i++) if (s[i].id === id) return s[i]; return null; }
-  function where(s) { return s.cabinet + " 캐비닛 " + s.block + " 블록 " + s.row + "단 " + s.col + "열"; }
+  function where(s) { return (/캐비닛/.test(s.cabinet) ? s.cabinet : s.cabinet + " 캐비닛") + " " + s.block + " 블록 " + s.row + "단 " + s.col + "열"; }
   function statusPill(st) { return '<span class="pill ' + ({ "사용 중": "ok", "Inactive": "warn" }[st] || "") + '">' + esc(st) + "</span>"; }
   function norm(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
   function matches(s, q) {
@@ -329,10 +332,11 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
     var c = CHO.charAt(Math.floor((code - 0xAC00) / 588));
     if (sur === "김") return "200";
     if ("ㄱㄲ".indexOf(c) >= 0) return "100";
-    if ("ㄴㄷㄸㄹㅁㅂㅃㅅㅆ".indexOf(c) >= 0) return "300";
+    if ("ㄴㄷㄸㄹㅁㅂㅃ".indexOf(c) >= 0) return "300";
+    if ("ㅅㅆ".indexOf(c) >= 0) return "400";
     if (c === "ㅇ") return sur >= "이" ? "500" : "400";
-    if ("ㅈㅉ".indexOf(c) >= 0 && sur <= "정") return "500";
-    return "600";
+    if ("ㅈㅉ".indexOf(c) >= 0) return "600";
+    return "700";
   }
   function groupStats() {
     var g = {};
@@ -492,11 +496,12 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
     CAB_ROWS.forEach(function (cr) {
       html += '<div class="cabrow"><div class="cabrow-title">' + esc(cr.title) + "</div>";
       cr.cabs.forEach(function (cab) {
-        html += '<div class="cab"><h3>' + esc(cab) + ' 캐비닛</h3><div class="grid">';
+        html += '<div class="cab"><h3>' + esc(/캐비닛/.test(cab) ? cab : cab + " 캐비닛") + '</h3><div class="grid">';
         ["위", "아래"].forEach(function (blk) {
-          var first = idx[cab + "|" + blk + "|1|1"];
+          var inBlk = [];
+          for (var rr = 1; rr <= 12; rr++) { var f0 = idx[cab + "|" + blk + "|" + rr + "|1"]; if (f0 && inBlk.indexOf(f0.series) < 0) inBlk.push(f0.series); }
           if (blk === "아래") html += '<div class="shelf" aria-hidden="true"></div>';
-          html += '<div class="blk">' + blk + " 블록" + (first ? " · " + esc(seriesLabel(first.series)) : "") + "</div>";
+          html += '<div class="blk">' + blk + " 블록" + (inBlk.length ? " · " + inBlk.map(function (k) { return esc(seriesLabel(k)); }).join(" / ") : "") + "</div>";
           for (var r = 1; r <= 12; r++) {
             html += '<div class="rl">' + r + "</div>";
             for (var c = 1; c <= 4; c++) html += cellHtml(idx[cab + "|" + blk + "|" + r + "|" + c]);
@@ -510,8 +515,8 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
     html += '<details class="rules card"><summary>배정 규칙</summary><ul>' +
       "<li>새 번호는 2027년 1월 1일부터 헌금 ID로 쓰고, 메일함은 2027년 1월 첫 주일부터 새 번호를 씁니다.</li>" +
       "<li>모듈 하나는 한 블록(4열 × 12단 = 48칸)이고, 빈 칸에도 번호가 매겨져 있습니다. 칸은 왼쪽 위부터 한 단(4칸)씩 채웁니다.</li>" +
-      "<li>일반 성도는 가정 이름에 처음 적힌 한국인 교인의 성씨로 나눕니다: 100번대 ㄱ (김씨 제외), 200번대 김, 300번대 ㄴ–ㅅ, 400번대 ㅇ (이씨 앞), 500번대 이–정, 600번대 조–ㅎ.</li>" +
-      "<li>대학청년부는 Y01–Y48 (ㄱ–ㅅ)과 Y49–Y96 (ㅇ–ㅎ), Senior는 S01–S48, 교역자는 M01–M48입니다.</li>" +
+      "<li>일반 성도는 가정 이름에 처음 적힌 한국인 교인의 성씨로 나눕니다: 100번대 ㄱ (김씨 제외), 200번대 김, 300번대 ㄴ–ㅂ, 400번대 ㅅ–ㅇ (이씨 앞), 500번대 이–임, 600번대 ㅈ, 700번대 ㅊ–ㅎ.</li>" +
+      "<li>대학청년부는 Y01–Y48 (ㄱ–ㅅ)과 Y49–Y96 (ㅇ–ㅎ)입니다. Senior (S01–S24)와 교역자 (M01–M24)는 새 캐비닛 1의 위 블록을 위 6단 / 아래 6단으로 나눠 씁니다.</li>" +
       "<li>새 성도님은 해당 모듈에서 가장 앞의 빈 번호를 받습니다 (‘새 가정 배정’ 탭).</li>" +
       "<li>교회를 떠나신 분은 빈 칸으로 바꾸고, 잠시 쓰지 않는 분은 Inactive로 둡니다.</li>" +
       "<li>어느 모듈이든 남는 칸이 " + REVIEW_AT + "칸 이하가 되면 재정부가 경계를 다시 검토합니다.</li>" +
