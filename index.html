@@ -228,7 +228,7 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
       <span id="sync" class="chip">불러오는 중…</span>
       <button id="refresh" type="button">새로고침</button>
       <button id="who" type="button" class="ghost"></button>
-      <button id="logout" type="button" class="ghost">로그아웃</button>
+      <button id="logout" type="button" class="ghost">비밀번호 지우기</button>
     </div>
     <div id="banner"></div>
   </header>
@@ -366,7 +366,7 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
     $("#gate-err").textContent = msg || ""; setSync("잠김", ""); setBanner("");
     setTimeout(function () { $("#gate-pw").focus(); }, 0);
   }
-  function showApp() { $("#gate").hidden = true; $("#app").hidden = false; $("#logout").hidden = !API; }
+  function showApp() { $("#gate").hidden = true; $("#app").hidden = false; $("#logout").hidden = !(API && lsGet("passcode")); }
 
   function load(quiet) {
     if (!API) {
@@ -377,11 +377,11 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
       showApp(); render();
       return Promise.resolve();
     }
-    if (!lsGet("passcode")) { showGate(""); return Promise.resolve(); }
     if (!quiet) setSync("불러오는 중…", "");
     return call({ action: "read" })
       .then(function (res) {
-        if (!res.ok && res.error === "passcode") { lsDel("passcode"); showGate("비밀번호가 맞지 않습니다."); return; }
+        // 보기는 누구나 가능. 예전 backend(보기에도 비밀번호 필요)가 아직 배포되어 있으면 비밀번호 화면을 보여 줌
+        if (!res.ok && res.error === "passcode") { if (lsGet("passcode")) lsDel("passcode"); showGate(""); return; }
         if (!res.ok) throw new Error(res.error || "load");
         state.data = res.data; state.live = true;
         setSync("최신 · " + stampNow(), "ok"); setBanner("");
@@ -403,24 +403,37 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
     });
   }
 
-  function save(row) {
+  function ensurePasscode(msg) {
+    if (lsGet("passcode") && !msg) return Promise.resolve();
+    return ask("수정 비밀번호", msg || "수정하려면 재정부에서 받은 비밀번호를 입력해 주세요. 한 번 입력하면 이 기기에 기억됩니다.", "", true).then(function (v) {
+      if (!v) throw new Error("cancel");
+      lsSet("passcode", v); $("#logout").hidden = false;
+    });
+  }
+
+  function save(row, retried) {
     if (!state.live) { toast("미리보기 모드에서는 저장되지 않습니다"); return Promise.resolve(); }
-    return ensureName()
+    return ensurePasscode()
+      .then(ensureName)
       .then(function () { setSync("저장 중…", ""); return call({ action: "upsert", sheet: "slots", row: row, editor: lsGet("name") || "" }); })
       .then(function (res) {
-        if (!res.ok && res.error === "passcode") { lsDel("passcode"); showGate("비밀번호가 바뀌었습니다. 다시 입력해 주세요."); throw new Error("cancel"); }
+        if (!res.ok && res.error === "passcode") {
+          lsDel("passcode"); setSync("최신 · " + stampNow(), "ok");
+          if (retried) { toast("비밀번호가 맞지 않습니다"); throw new Error("cancel"); }
+          return ensurePasscode("비밀번호가 맞지 않습니다. 다시 입력해 주세요.").then(function () { return save(row, true); }).then(function () { throw new Error("done"); });
+        }
         if (!res.ok) throw new Error(res.error || "save");
         state.data = res.data;
         setSync("저장됨 · " + stampNow(), "ok"); render(); toast(row.id + "번을 저장했습니다");
       })
-      .catch(function (e) { if (e.message !== "cancel") { setSync("저장 실패", "err"); toast("저장하지 못했습니다. 다시 시도해 주세요."); load(true); } });
+      .catch(function (e) { if (e.message !== "cancel" && e.message !== "done") { setSync("저장 실패", "err"); toast("저장하지 못했습니다. 다시 시도해 주세요."); load(true); } });
   }
 
   // ---------- dialogs ----------
-  function ask(title, text, value) {
+  function ask(title, text, value, secret) {
     var dlg = $("#asker"), f = $("#asker-form");
     f.innerHTML = "<h2>" + esc(title) + '</h2><div class="meta">' + esc(text) + "</div>" +
-      '<input name="v" type="text" value="' + esc(value || "") + '" autocomplete="off" required>' +
+      '<input name="v" type="' + (secret ? "password" : "text") + '" value="' + esc(value || "") + '" autocomplete="off" required>' +
       '<div class="actions"><button value="cancel" formnovalidate>취소</button><button value="ok" class="primary">확인</button></div>';
     return new Promise(function (resolve) {
       dlg.onclose = function () { resolve(dlg.returnValue === "ok" ? f.v.value.trim() : null); };
@@ -655,8 +668,8 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
   });
   $("#refresh").addEventListener("click", function () { load(); });
   $("#logout").addEventListener("click", function () {
-    if (!confirm("이 기기에서 비밀번호를 지울까요?")) return;
-    lsDel("passcode"); state.data = null; showGate("");
+    if (!confirm("이 기기에 기억된 수정 비밀번호를 지울까요? (보기는 계속 됩니다)")) return;
+    lsDel("passcode"); $("#logout").hidden = true; toast("비밀번호를 지웠습니다");
   });
   $("#who").addEventListener("click", function () {
     ask("이름", "수정 기록에 남길 이름을 입력해 주세요.", lsGet("name") || "").then(function (v) { if (v) { lsSet("name", v); renderWho(); } });
