@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KPC 메일함 배정표</title>
+<meta name="description" content="세인트루이스 한인장로교회 메일함(헌금) 번호 배치도와 배정표">
+<style>
+:root {
+  --bg: #f6f4ef; --surface: #ffffff; --surface-2: #f0ede6; --text: #1f2328; --muted: #5f6670;
+  --border: #dcd7cc; --accent: #2f6f4f; --accent-soft: #e2efe7; --warn: #9a5b00; --warn-soft: #fbefd9;
+  --danger: #a33a3a; --danger-soft: #f8e3e3; --info: #2d5b8a; --info-soft: #e2ecf6;
+  --radius: 12px; --shadow: 0 1px 2px rgba(0,0,0,.06);
+  --s100: #e4eef9; --s100-b: #4a7fb8;
+  --s200: #e3f1e6; --s200-b: #3f8a55;
+  --s300: #f7ead9; --s300-b: #b0732a;
+  --s400: #efe5f5; --s400-b: #8156a8;
+  --s500: #f9e3e6; --s500-b: #b24a5c;
+  --s600: #e2f1f1; --s600-b: #2f8585;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --surface: #1d2024; --surface-2: #262a2f; --text: #e8e6e1; --muted: #a3a8ae;
+    --border: #353a40; --accent: #7cc39b; --accent-soft: #1f3529; --warn: #e8b766; --warn-soft: #3a2f1c;
+    --danger: #ec8f8f; --danger-soft: #3d2222; --info: #8db8e6; --info-soft: #1d2c3c; --shadow: none;
+    --s100: #1c2836; --s100-b: #7fb0e3; --s200: #1c2b20; --s200-b: #7cc58f; --s300: #33291c; --s300-b: #e0a862;
+    --s400: #2a2133; --s400-b: #b99ad6; --s500: #342024; --s500-b: #e38c9b; --s600: #1a2d2d; --s600-b: #6cc2c2;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --surface: #1d2024; --surface-2: #262a2f; --text: #e8e6e1; --muted: #a3a8ae;
+  --border: #353a40; --accent: #7cc39b; --accent-soft: #1f3529; --warn: #e8b766; --warn-soft: #3a2f1c;
+  --danger: #ec8f8f; --danger-soft: #3d2222; --info: #8db8e6; --info-soft: #1d2c3c; --shadow: none;
+  --s100: #1c2836; --s100-b: #7fb0e3; --s200: #1c2b20; --s200-b: #7cc58f; --s300: #33291c; --s300-b: #e0a862;
+  --s400: #2a2133; --s400-b: #b99ad6; --s500: #342024; --s500-b: #e38c9b; --s600: #1a2d2d; --s600-b: #6cc2c2;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+header { padding: 20px 0 8px; }
+h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -.01em; }
+.sub { color: var(--muted); font-size: 14px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); font-size: 13px; color: var(--muted);
+}
+.chip.ok { color: var(--accent); border-color: var(--accent); }
+.chip.err { color: var(--danger); border-color: var(--danger); }
+button, .btn {
+  font: inherit; font-size: 14px; cursor: pointer; border-radius: 8px; padding: 6px 12px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+button:hover { background: var(--surface-2); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+button.primary:hover { filter: brightness(1.05); }
+button.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 4px 8px; }
+button.ghost:hover { color: var(--text); background: var(--surface-2); }
+nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); margin-top: 8px; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none;
+  padding: 10px 12px; color: var(--muted); font-weight: 600;
+}
+.tab:hover { background: none; color: var(--text); }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+main { padding: 16px 0 60px; }
+section[hidden] { display: none; }
+h2 { font-size: 17px; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+h2:first-child { margin-top: 4px; }
+h2 .spacer { flex: 1; }
+.banner {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: var(--radius); font-size: 14px;
+  background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn);
+}
+.banner.err { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 12px 14px;
+}
+.meta { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted); white-space: nowrap;
+}
+.pill.ok { background: var(--accent-soft); color: var(--accent); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.danger { background: var(--danger-soft); color: var(--danger); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filters select, .filters input { flex: 1 1 150px; width: auto; }
+select, input[type="text"], input[type="password"], textarea {
+  font: inherit; font-size: 16px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; width: 100%;
+}
+textarea { min-height: 64px; resize: vertical; }
+.empty-state { color: var(--muted); padding: 20px; text-align: center; }
+
+/* gate */
+.gate { max-width: 380px; margin: 40px auto; display: grid; gap: 12px; }
+.gate .err { color: var(--danger); font-size: 14px; min-height: 1.4em; }
+
+/* legend */
+.searchbar { display: flex; gap: 8px; margin-bottom: 10px; }
+.searchbar input { flex: 1 1 auto; min-width: 0; width: auto; }
+.searchbar button { flex: 0 0 auto; white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.legend .chip { color: var(--text); }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 2px solid; }
+
+/* cabinets */
+.cabinets { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.cab { flex: 1 1 320px; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); }
+.cab h3 { margin: 0 0 8px; font-size: 15px; text-align: center; }
+.grid { display: grid; grid-template-columns: 22px repeat(4, minmax(0, 1fr)); gap: 3px; }
+.rl { font-size: 10px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+.blk { grid-column: 1 / -1; font-size: 11px; font-weight: 700; color: var(--muted); padding: 2px 0 0; }
+.shelf { grid-column: 1 / -1; height: 6px; background: var(--border); border-radius: 3px; margin: 6px 0 2px; }
+.cell {
+  min-height: 40px; border-radius: 5px; padding: 2px 4px; border: 1px solid transparent; border-left-width: 4px;
+  cursor: pointer; text-align: left; font: inherit; color: var(--text); display: block; width: 100%; overflow: hidden;
+}
+.cell .no { font-size: 11px; font-weight: 700; line-height: 1.2; }
+.cell .nm { font-size: 11.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell.s100 { background: var(--s100); border-left-color: var(--s100-b); }
+.cell.s200 { background: var(--s200); border-left-color: var(--s200-b); }
+.cell.s300 { background: var(--s300); border-left-color: var(--s300-b); }
+.cell.s400 { background: var(--s400); border-left-color: var(--s400-b); }
+.cell.s500 { background: var(--s500); border-left-color: var(--s500-b); }
+.cell.s600 { background: var(--s600); border-left-color: var(--s600-b); }
+.cell.empty { background: var(--surface); border-style: dashed; border-color: var(--border); border-left-style: solid; }
+.cell.empty .nm { color: var(--muted); }
+.cell.inactive { background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(128,128,128,.14) 6px 12px); }
+.cell.inactive .nm { color: var(--muted); text-decoration: line-through; }
+.cell.flag .no::after { content: " •"; color: var(--warn); }
+.cell.boundary { margin-top: 5px; }
+.cabinets.searching .cell { opacity: .3; }
+.cabinets.searching .cell.hit { opacity: 1; outline: 3px solid var(--info); outline-offset: 1px; }
+.cell:hover { filter: brightness(.97); }
+.cell:focus-visible { outline: 3px solid var(--info); outline-offset: 1px; }
+
+/* table */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+td.wrap { white-space: normal; min-width: 160px; }
+th { font-size: 12px; color: var(--muted); background: var(--surface-2); position: sticky; top: 0; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface-2); }
+.num { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* groups */
+.gcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.gcard { border-left: 5px solid; }
+.gcard.hl { outline: 3px solid var(--info); }
+.gcard h3 { margin: 0 0 2px; font-size: 16px; }
+.progress { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+.progress > div { height: 100%; }
+.gcard .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; flex-wrap: wrap; }
+.finder { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.finder input { flex: 1 1 200px; width: auto; }
+.finder .out { flex: 1 1 100%; font-size: 14px; }
+
+dialog {
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 0; width: min(520px, calc(100vw - 24px));
+  background: var(--surface); color: var(--text);
+}
+dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog form { padding: 16px; display: grid; gap: 12px; }
+dialog h2 { margin: 0; }
+dialog label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.stamp { font-size: 12px; color: var(--muted); }
+.log { padding-left: 18px; margin: 0; font-size: 13px; color: var(--muted); }
+.log li { margin-bottom: 4px; overflow-wrap: anywhere; }
+.log b { color: var(--text); }
+details.rules { margin-top: 18px; }
+details.rules summary { cursor: pointer; font-weight: 600; }
+details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+.toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--bg);
+  padding: 8px 14px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20;
+}
+.toast.show { opacity: 1; }
+
+@media print {
+  @page { size: landscape; margin: 8mm; }
+  :root { --bg: #fff; --surface: #fff; --text: #000; --muted: #444; --border: #999; --shadow: none; }
+  body { background: #fff; font-size: 10px; }
+  header .toolbar, #banner, nav, .noprint, details.rules { display: none !important; }
+  main section:not(#tab-layout) { display: none !important; }
+  #tab-layout { display: block !important; }
+  .wrap { max-width: none; padding: 0; }
+  header { padding: 0 0 4px; }
+  h1 { font-size: 14px; }
+  .cabinets { flex-wrap: nowrap; gap: 6px; }
+  .cab { flex: 1 1 0; padding: 4px; break-inside: avoid; }
+  .cell { min-height: 26px; padding: 1px 2px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cell .no, .cell .nm { font-size: 8px; }
+  .cabinets.searching .cell { opacity: 1; outline: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>KPC 메일함 배정표</h1>
+    <div class="sub">새 번호는 2027년 1월 1일부터 헌금 ID와 메일함 번호로 함께 씁니다</div>
+    <div class="toolbar">
+      <span id="sync" class="chip">불러오는 중…</span>
+      <button id="refresh" type="button">새로고침</button>
+      <button id="who" type="button" class="ghost"></button>
+      <button id="logout" type="button" class="ghost">로그아웃</button>
+    </div>
+    <div id="banner"></div>
+  </header>
+
+  <div id="gate" class="gate card" hidden>
+    <h2>비밀번호</h2>
+    <div class="meta">재정부에서 받은 비밀번호를 입력해 주세요. 한 번 입력하면 이 기기에 기억됩니다.</div>
+    <form id="gate-form">
+      <input id="gate-pw" type="password" autocomplete="current-password" required>
+      <div class="err" id="gate-err"></div>
+      <div class="actions"><button class="primary" type="submit">열기</button></div>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <nav>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="layout">배치도</button>
+        <button class="tab" role="tab" data-tab="list">명단</button>
+        <button class="tab" role="tab" data-tab="assign">새 가정 배정</button>
+        <button class="tab" role="tab" data-tab="log">수정 기록</button>
+      </div>
+    </nav>
+    <main>
+      <section id="tab-layout"></section>
+      <section id="tab-list" hidden></section>
+      <section id="tab-assign" hidden></section>
+      <section id="tab-log" hidden></section>
+    </main>
+  </div>
+</div>
+
+<dialog id="editor"><form method="dialog" id="editor-form"></form></dialog>
+<dialog id="asker"><form method="dialog" id="asker-form"></form></dialog>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="data/seed.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.MAILBOX_CONFIG || {};
+  var API = (CFG.API_URL || "").trim();
+  var STATUSES = ["사용 중", "Inactive", "빈 칸"];
+  var CABINETS = ["왼쪽", "가운데", "오른쪽"];
+  var SERIES_INFO = {
+    "100": { range: "가–기 (김씨 제외)", cab: "왼쪽", top: true },
+    "200": { range: "김–ㅁ", cab: "왼쪽", top: false },
+    "300": { range: "ㅂ", cab: "가운데", top: true },
+    "400": { range: "ㅅ–윤", cab: "가운데", top: false },
+    "500": { range: "이–임", cab: "오른쪽", top: true },
+    "600": { range: "ㅈ–ㅎ", cab: "오른쪽", top: false }
+  };
+  var REVIEW_AT = 5; // 남는 칸이 이 수 이하이면 성씨 경계 재검토
+
+  var state = { data: null, live: false, tab: "layout", q: "", list: { series: "", status: "notempty", sort: "id", q: "" }, finder: "" };
+
+  // ---------- storage (per-viewer conveniences only) ----------
+  function lsGet(k) { try { return localStorage.getItem("kpcmb." + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem("kpcmb." + k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem("kpcmb." + k); } catch (e) {} }
+
+  // ---------- helpers ----------
+  function $(s) { return document.querySelector(s); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg) {
+    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+  function slots() { return (state.data && state.data.slots) || []; }
+  function findSlot(id) { var s = slots(); for (var i = 0; i < s.length; i++) if (s[i].id === id) return s[i]; return null; }
+  function where(s) { return s.cabinet + " 캐비닛 " + s.block + " 블록 " + s.row + "단 " + s.col + "열"; }
+  function statusPill(st) { return '<span class="pill ' + ({ "사용 중": "ok", "Inactive": "warn" }[st] || "") + '">' + esc(st) + "</span>"; }
+  function norm(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
+  function matches(s, q) {
+    if (!q) return true;
+    var n = norm(q);
+    return norm(s.name).indexOf(n) >= 0 || s.id === q.trim() || (s.old_id && s.old_id === q.trim()) || norm(s.note).indexOf(n) >= 0;
+  }
+  // 성씨 -> 번호대 (번호대 경계 규칙과 같아야 함)
+  var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  function seriesOf(sur) {
+    var code = sur.charCodeAt(0);
+    if (code < 0xAC00 || code > 0xD7A3) return "";
+    var c = CHO.charAt(Math.floor((code - 0xAC00) / 588));
+    if (sur === "김") return "200";
+    if ("ㄱㄲ".indexOf(c) >= 0) return "100";
+    if ("ㄴㄷㄸㄹㅁ".indexOf(c) >= 0) return "200";
+    if ("ㅂㅃ".indexOf(c) >= 0) return "300";
+    if ("ㅅㅆ".indexOf(c) >= 0) return "400";
+    if (c === "ㅇ") return sur >= "이" ? "500" : "400";
+    return "600";
+  }
+  function groupStats() {
+    var g = {};
+    Object.keys(SERIES_INFO).forEach(function (k) { g[k] = { total: 0, used: 0, inactive: 0, empty: 0, firstEmpty: null }; });
+    slots().slice().sort(function (a, b) { return +a.id - +b.id; }).forEach(function (s) {
+      var x = g[s.series]; if (!x) return;
+      x.total++;
+      if (s.status === "빈 칸") { x.empty++; if (!x.firstEmpty) x.firstEmpty = s; }
+      else if (s.status === "Inactive") x.inactive++;
+      else x.used++;
+    });
+    return g;
+  }
+
+  // ---------- sync ----------
+  function setSync(text, cls) { var s = $("#sync"); s.textContent = text; s.className = "chip " + (cls || ""); }
+  function setBanner(html, cls) { $("#banner").innerHTML = html ? '<div class="banner ' + (cls || "") + '">' + html + "</div>" : ""; }
+  function stampNow() { return new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }); }
+
+  function call(payload) {
+    payload.passcode = lsGet("passcode") || "";
+    return fetch(API, { method: "POST", body: JSON.stringify(payload) }).then(function (r) { return r.json(); });
+  }
+
+  function showGate(msg) {
+    $("#app").hidden = true; $("#gate").hidden = false; $("#logout").hidden = true;
+    $("#gate-err").textContent = msg || ""; setSync("잠김", ""); setBanner("");
+    setTimeout(function () { $("#gate-pw").focus(); }, 0);
+  }
+  function showApp() { $("#gate").hidden = true; $("#app").hidden = false; $("#logout").hidden = !API; }
+
+  function load(quiet) {
+    if (!API) {
+      state.data = window.SEED_DATA || { slots: [], groups: [], log: [] };
+      state.live = false;
+      setSync("미리보기", "");
+      setBanner("<b>미리보기 모드</b> · 가짜 이름으로 보여 주며 수정 내용은 저장되지 않습니다. <code>config.js</code>에 API_URL을 넣어 주세요.");
+      showApp(); render();
+      return Promise.resolve();
+    }
+    if (!lsGet("passcode")) { showGate(""); return Promise.resolve(); }
+    if (!quiet) setSync("불러오는 중…", "");
+    return call({ action: "read" })
+      .then(function (res) {
+        if (!res.ok && res.error === "passcode") { lsDel("passcode"); showGate("비밀번호가 맞지 않습니다."); return; }
+        if (!res.ok) throw new Error(res.error || "load");
+        state.data = res.data; state.live = true;
+        setSync("최신 · " + stampNow(), "ok"); setBanner("");
+        showApp(); render();
+      })
+      .catch(function () {
+        setSync("연결 안 됨", "err");
+        if (state.data) { setBanner("데이터를 새로 불러오지 못했습니다. 화면은 마지막으로 받은 내용입니다. 잠시 후 새로고침해 주세요.", "err"); }
+        else { showGate("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."); }
+      });
+  }
+
+  function ensureName() {
+    var n = lsGet("name");
+    if (n) return Promise.resolve(n);
+    return ask("이름", "수정 기록에 남길 이름을 입력해 주세요.", "").then(function (v) {
+      if (!v) throw new Error("cancel");
+      lsSet("name", v.trim()); renderWho(); return v;
+    });
+  }
+
+  function save(row) {
+    if (!state.live) { toast("미리보기 모드에서는 저장되지 않습니다"); return Promise.resolve(); }
+    return ensureName()
+      .then(function () { setSync("저장 중…", ""); return call({ action: "upsert", sheet: "slots", row: row, editor: lsGet("name") || "" }); })
+      .then(function (res) {
+        if (!res.ok && res.error === "passcode") { lsDel("passcode"); showGate("비밀번호가 바뀌었습니다. 다시 입력해 주세요."); throw new Error("cancel"); }
+        if (!res.ok) throw new Error(res.error || "save");
+        state.data = res.data;
+        setSync("저장됨 · " + stampNow(), "ok"); render(); toast(row.id + "번을 저장했습니다");
+      })
+      .catch(function (e) { if (e.message !== "cancel") { setSync("저장 실패", "err"); toast("저장하지 못했습니다. 다시 시도해 주세요."); load(true); } });
+  }
+
+  // ---------- dialogs ----------
+  function ask(title, text, value) {
+    var dlg = $("#asker"), f = $("#asker-form");
+    f.innerHTML = "<h2>" + esc(title) + '</h2><div class="meta">' + esc(text) + "</div>" +
+      '<input name="v" type="text" value="' + esc(value || "") + '" autocomplete="off" required>' +
+      '<div class="actions"><button value="cancel" formnovalidate>취소</button><button value="ok" class="primary">확인</button></div>';
+    return new Promise(function (resolve) {
+      dlg.onclose = function () { resolve(dlg.returnValue === "ok" ? f.v.value.trim() : null); };
+      dlg.returnValue = ""; dlg.showModal(); f.v.focus();
+    });
+  }
+
+  function openSlot(s, preset) {
+    var dlg = $("#editor"), f = $("#editor-form");
+    var v = Object.assign({}, s, preset || {});
+    var info = SERIES_INFO[s.series] || {};
+    var html = "<h2>" + esc(s.id) + "번</h2>" +
+      '<div class="meta">' + esc(where(s)) + " · " + esc(s.series) + "번대 (" + esc(info.range || "") + ")</div>" +
+      '<label>상태<select name="status">' + STATUSES.map(function (o) {
+        return '<option value="' + esc(o) + '"' + (o === v.status ? " selected" : "") + ">" + esc(o) + "</option>";
+      }).join("") + "</select></label>" +
+      '<label>이름 (가정)<input type="text" name="name" value="' + esc(v.name) + '" autocomplete="off" placeholder="예: 홍길동/성춘향"></label>' +
+      '<label>기존 헌금 ID<input type="text" name="old_id" value="' + esc(v.old_id) + '" autocomplete="off" inputmode="numeric"></label>' +
+      '<label>메모<textarea name="note">' + esc(v.note) + "</textarea></label>" +
+      '<div class="meta">빈 칸으로 바꾸면 이름과 기존 헌금 ID가 지워집니다. 이사 등으로 잠시 쓰지 않는 가정은 Inactive로 두세요.</div>' +
+      (s.updated_by || s.updated_at ? '<div class="stamp">마지막 수정: ' + esc(s.updated_by) + " · " + esc(s.updated_at) + "</div>" : "") +
+      '<div class="actions"><button value="cancel" formnovalidate>취소</button><button value="save" class="primary">저장</button></div>';
+    f.innerHTML = html;
+    dlg.onclose = function () {
+      if (dlg.returnValue !== "save") return;
+      var out = { id: s.id, series: s.series, cabinet: s.cabinet, block: s.block, row: s.row, col: s.col,
+        status: f.elements.status.value, name: f.elements.name.value.trim(), old_id: f.elements.old_id.value.trim(), note: f.elements.note.value.trim() };
+      if (out.status === "빈 칸" && (out.name || out.old_id)) {
+        if (!confirm(s.id + "번을 빈 칸으로 바꾸고 이름 \"" + out.name + "\"을(를) 지울까요?")) return;
+        out.name = ""; out.old_id = "";
+      }
+      if (out.status !== "빈 칸" && !out.name) { toast("이름을 입력해 주세요"); return; }
+      if (out.status === "사용 중" && out.name) {
+        var sur = out.name.charAt(0), sr = seriesOf(sur);
+        if (sr && sr !== s.series && !confirm("\"" + sur + "\"씨는 보통 " + sr + "번대입니다. 그래도 " + s.id + "번에 저장할까요?")) return;
+      }
+      var same = ["status", "name", "old_id", "note"].every(function (k) { return String(out[k]) === String(s[k] || ""); });
+      if (same) return;
+      save(out);
+    };
+    dlg.returnValue = ""; dlg.showModal();
+  }
+
+  // ---------- renderers ----------
+  function legend() {
+    return '<div class="legend">' + Object.keys(SERIES_INFO).map(function (k) {
+      return '<span class="chip"><span class="sw" style="background:var(--s' + k + ');border-color:var(--s' + k + '-b)"></span>' + k + "번대 · " + esc(SERIES_INFO[k].range) + "</span>";
+    }).join("") + '<span class="chip"><span class="sw" style="border-style:dashed;border-color:var(--border)"></span>빈 칸</span>' +
+      '<span class="chip"><span class="sw" style="border-color:var(--muted);background-image:repeating-linear-gradient(135deg,transparent 0 3px,rgba(128,128,128,.4) 3px 6px)"></span>Inactive</span></div>';
+  }
+
+  function cellHtml(s) {
+    if (!s) return '<div></div>';
+    var cls = "cell s" + s.series + (s.status === "빈 칸" ? " empty" : "") + (s.status === "Inactive" ? " inactive" : "") +
+      (/확인 필요/.test(s.note || "") ? " flag" : "") + (state.q && matches(s, state.q) ? " hit" : "");
+    var nm = s.status === "빈 칸" ? "빈 칸" : s.name;
+    var tip = s.id + "번 · " + (s.name || "빈 칸") + (s.old_id ? " (기존 " + s.old_id + ")" : "") + (s.note ? " · " + s.note : "");
+    return '<button type="button" class="' + cls + '" data-slot="' + esc(s.id) + '" title="' + esc(tip) + '"><div class="no">' + esc(s.id) + '</div><div class="nm">' + esc(nm) + "</div></button>";
+  }
+
+  function renderLayout() {
+    var idx = {};
+    slots().forEach(function (s) { idx[s.cabinet + "|" + s.block + "|" + s.row + "|" + s.col] = s; });
+    var html = "<h2>배치도</h2>" +
+      '<div class="searchbar noprint"><input id="q" type="text" placeholder="이름, 새 번호, 기존 번호 찾기" value="' + esc(state.q) + '" autocomplete="off">' +
+      '<button type="button" id="print">인쇄</button></div>' + legend();
+    var hits = state.q ? slots().filter(function (s) { return matches(s, state.q); }) : [];
+    if (state.q) html += '<div class="meta noprint" style="margin-bottom:8px">' + (hits.length ? hits.slice(0, 8).map(function (s) {
+      return "<b>" + esc(s.id) + "</b> " + esc(s.name || "빈 칸") + " (" + esc(where(s)) + ")";
+    }).join(" · ") + (hits.length > 8 ? " 외 " + (hits.length - 8) + "곳" : "") : "찾는 칸이 없습니다") + "</div>";
+    html += '<div class="cabinets' + (state.q ? " searching" : "") + '">';
+    CABINETS.forEach(function (cab) {
+      html += '<div class="cab"><h3>' + cab + ' 캐비닛</h3><div class="grid">';
+      ["위", "아래"].forEach(function (blk) {
+        if (blk === "아래") html += '<div class="shelf" aria-hidden="true"></div>';
+        html += '<div class="blk">' + blk + " 블록</div>";
+        for (var r = 1; r <= 12; r++) {
+          var boundary = blk === "위" && r === 11;
+          html += '<div class="rl' + (boundary ? " boundary" : "") + '">' + r + "</div>";
+          for (var c = 1; c <= 4; c++) {
+            var cell = cellHtml(idx[cab + "|" + blk + "|" + r + "|" + c]);
+            html += boundary ? cell.replace('class="cell', 'class="cell boundary') : cell;
+          }
+        }
+      });
+      html += "</div></div>";
+    });
+    html += "</div>";
+    html += '<details class="rules card"><summary>배정 규칙</summary><ul>' +
+      "<li>새 번호는 2027년 1월 1일부터 헌금 ID로 쓰고, 메일함은 2027년 1월 첫 주일부터 새 번호를 씁니다.</li>" +
+      "<li>가정 이름에 처음 적힌 한국인 교인의 성씨로 번호대를 정합니다: 100번대 가–기 (김씨 제외), 200번대 김–ㅁ, 300번대 ㅂ, 400번대 ㅅ–윤, 500번대 이–임, 600번대 ㅈ–ㅎ.</li>" +
+      "<li>위 그룹(100·300·500번대)은 위 블록 1–10단(40칸), 아래 그룹(200·400·600번대)은 위 블록 11단부터 아래 블록 12단까지(56칸) 씁니다. 바닥 쪽 칸이 마지막에 채워집니다.</li>" +
+      "<li>칸은 왼쪽 위부터 한 단(4칸)씩 채웁니다.</li>" +
+      "<li>새 가정은 같은 번호대에서 가장 앞의 빈 번호를 받습니다 (‘새 가정 배정’ 탭).</li>" +
+      "<li>이주하신 가정은 빈 칸으로 바꾸고, 잠시 쓰지 않는 가정은 Inactive로 둡니다.</li>" +
+      "<li>어느 번호대든 남는 칸이 " + REVIEW_AT + "칸 이하가 되면 재정부가 성씨 경계를 다시 검토합니다.</li>" +
+      "<li>번호 옆 • 표시는 확인이 필요한 칸입니다 (메모 참고).</li></ul></details>";
+    $("#tab-layout").innerHTML = html;
+  }
+
+  function listRows() {
+    var L = state.list;
+    var rows = slots().filter(function (s) {
+      if (L.series && s.series !== L.series) return false;
+      if (L.status === "notempty" && s.status === "빈 칸") return false;
+      if (L.status && L.status !== "notempty" && L.status !== "all" && s.status !== L.status) return false;
+      return matches(s, L.q);
+    });
+    var key = L.sort;
+    rows.sort(function (a, b) {
+      if (key === "old") return (a.old_id || "999") < (b.old_id || "999") ? -1 : (a.old_id || "999") > (b.old_id || "999") ? 1 : +a.id - +b.id;
+      if (key === "name") return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+      return +a.id - +b.id;
+    });
+    return rows;
+  }
+
+  function renderList() {
+    var L = state.list, rows = listRows();
+    var opt = function (v, t, cur) { return '<option value="' + v + '"' + (v === cur ? " selected" : "") + ">" + t + "</option>"; };
+    var html = '<h2>명단<span class="spacer"></span><button type="button" id="csv">CSV 내려받기</button></h2>' +
+      '<div class="filters">' +
+      '<input id="l-q" type="text" placeholder="이름, 번호 찾기" value="' + esc(L.q) + '" autocomplete="off">' +
+      '<select id="l-series">' + opt("", "모든 번호대", L.series) + Object.keys(SERIES_INFO).map(function (k) { return opt(k, k + "번대 (" + SERIES_INFO[k].range + ")", L.series); }).join("") + "</select>" +
+      '<select id="l-status">' + opt("notempty", "빈 칸 제외", L.status) + opt("all", "모든 칸", L.status) + STATUSES.map(function (s) { return opt(s, s, L.status); }).join("") + "</select>" +
+      '<select id="l-sort">' + opt("id", "새 번호순", L.sort) + opt("old", "기존 번호순", L.sort) + opt("name", "이름순", L.sort) + "</select></div>" +
+      '<div class="meta" style="margin-bottom:6px">' + rows.length + "칸</div>";
+    if (!rows.length) html += '<div class="card empty-state">조건에 맞는 칸이 없습니다.</div>';
+    else html += '<div class="tbl-wrap"><table><thead><tr><th>새 번호</th><th>기존 ID</th><th>이름</th><th>상태</th><th>위치</th><th>메모</th></tr></thead><tbody>' +
+      rows.map(function (s) {
+        return '<tr data-slot="' + esc(s.id) + '"><td class="num">' + esc(s.id) + "</td><td>" + esc(s.old_id) + "</td><td>" + esc(s.name) +
+          "</td><td>" + statusPill(s.status) + "</td><td>" + esc(s.cabinet + " " + s.block + " " + s.row + "단 " + s.col + "열") + '</td><td class="wrap">' + esc(s.note) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+    $("#tab-list").innerHTML = html;
+  }
+
+  function renderAssign() {
+    var g = groupStats(), hl = state.finder ? seriesOf(state.finder.trim().charAt(0)) : "";
+    var html = "<h2>새 가정 배정</h2>" +
+      '<div class="finder"><input id="finder" type="text" placeholder="새 가정의 성씨나 이름 (예: 홍길동)" value="' + esc(state.finder) + '" autocomplete="off">' +
+      '<div class="out meta" id="finder-out">' + finderText(hl, g) + "</div></div>" +
+      '<div class="gcards">' + Object.keys(SERIES_INFO).map(function (k) {
+        var x = g[k], info = SERIES_INFO[k], free = x.empty;
+        var warn = free <= REVIEW_AT;
+        return '<div class="card gcard' + (hl === k ? " hl" : "") + '" style="border-left-color:var(--s' + k + '-b)">' +
+          "<h3>" + k + "번대 · " + esc(info.range) + "</h3>" +
+          '<div class="meta">' + info.cab + " 캐비닛 · " + (info.top ? "위 블록 1–10단" : "위 블록 11단–아래 블록 12단") + " · " + x.total + "칸</div>" +
+          '<div class="progress"><div style="width:' + (x.total ? Math.round((x.total - free) / x.total * 100) : 0) + "%;background:var(--s" + k + '-b)"></div></div>' +
+          '<div class="meta">사용 중 ' + x.used + " · Inactive " + x.inactive + " · 빈 칸 " + free + "</div>" +
+          '<div class="row">' + (warn ? '<span class="pill danger">남는 칸 ' + free + "칸 · 경계 재검토</span>" : '<span class="pill ok">남는 칸 ' + free + "칸</span>") +
+          (x.firstEmpty ? '<button type="button" class="primary" data-assign="' + esc(x.firstEmpty.id) + '">' + esc(x.firstEmpty.id) + "번에 배정</button>" : '<span class="pill danger">빈 칸 없음</span>') +
+          "</div></div>";
+      }).join("") + "</div>";
+    $("#tab-assign").innerHTML = html;
+  }
+  function finderText(hl, g) {
+    if (!state.finder.trim()) return "성씨를 넣으면 어느 번호대인지와 다음 빈 번호를 알려 드립니다. 영문 이름은 한국 성씨로 읽어서 넣어 주세요 (예: Kim → 김).";
+    if (!hl) return "한글 성씨로 입력해 주세요.";
+    var x = g[hl];
+    return "<b>" + esc(state.finder.trim().charAt(0)) + "</b>씨 → <b>" + hl + "번대</b> (" + esc(SERIES_INFO[hl].range) + ") · " +
+      (x && x.firstEmpty ? "다음 빈 번호는 <b>" + esc(x.firstEmpty.id) + "번</b> (" + esc(where(x.firstEmpty)) + ")" : "빈 칸이 없습니다. 재정부에 알려 주세요.");
+  }
+
+  function renderLog() {
+    var log = (state.data && state.data.log) || [];
+    var html = "<h2>수정 기록</h2>";
+    if (!log.length) html += '<div class="card empty-state">아직 수정 기록이 없습니다.</div>';
+    else html += '<div class="card"><ul class="log">' + log.map(function (l) {
+      return "<li>" + esc(l.time) + " · <b>" + esc(l.editor) + "</b> · " + esc(l.id) + "번 · " + esc(l.summary) + "</li>";
+    }).join("") + "</ul></div>";
+    $("#tab-log").innerHTML = html;
+  }
+
+  function renderWho() { var n = lsGet("name"); $("#who").textContent = n ? "편집자: " + n : "편집자 이름 설정"; }
+  function render() { renderLayout(); renderList(); renderAssign(); renderLog(); }
+
+  function showTab(t) {
+    state.tab = t; lsSet("tab", t);
+    document.querySelectorAll(".tab").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === t ? "true" : "false"); });
+    document.querySelectorAll("main section").forEach(function (s) { s.hidden = s.id !== "tab-" + t; });
+  }
+
+  function downloadCsv() {
+    var rows = listRows();
+    var head = ["새 번호", "번호대", "캐비닛", "블록", "단", "열", "상태", "이름", "기존 ID", "메모"];
+    var q = function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var csv = String.fromCharCode(0xFEFF) + [head].concat(rows.map(function (s) { return [s.id, s.series, s.cabinet, s.block, s.row, s.col, s.status, s.name, s.old_id, s.note]; }))
+      .map(function (r) { return r.map(q).join(","); }).join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "mailbox_" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + ".csv";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  }
+
+  // ---------- events ----------
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-tab],[data-slot],[data-assign],#print,#csv");
+    if (!t) return;
+    if (t.dataset.tab) { showTab(t.dataset.tab); window.scrollTo(0, 0); }
+    else if (t.dataset.slot) { var s = findSlot(t.dataset.slot); if (s) openSlot(s); }
+    else if (t.dataset.assign) { var s2 = findSlot(t.dataset.assign); if (s2) openSlot(s2, { status: "사용 중", note: "" }); }
+    else if (t.id === "print") { window.print(); }
+    else if (t.id === "csv") { downloadCsv(); }
+  });
+  document.addEventListener("change", function (e) {
+    var id = e.target.id;
+    if (id === "l-series" || id === "l-status" || id === "l-sort") {
+      state.list[id.slice(2)] = e.target.value; lsSet("list", JSON.stringify(state.list)); renderList();
+    }
+  });
+  function debounced(fn, el) {
+    clearTimeout(debounced._t);
+    debounced._t = setTimeout(function () {
+      var pos = el.selectionStart, idSel = "#" + el.id; fn();
+      var x = $(idSel); if (x) { x.focus(); try { x.setSelectionRange(pos, pos); } catch (err) {} }
+    }, 200);
+  }
+  document.addEventListener("input", function (e) {
+    var el = e.target;
+    if (el.id === "q") { state.q = el.value; debounced(renderLayout, el); }
+    else if (el.id === "l-q") { state.list.q = el.value; debounced(renderList, el); }
+    else if (el.id === "finder") { state.finder = el.value; debounced(renderAssign, el); }
+  });
+  $("#gate-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var p = $("#gate-pw").value.trim(); if (!p) return;
+    lsSet("passcode", p); $("#gate-err").textContent = "확인 중…";
+    load();
+  });
+  $("#refresh").addEventListener("click", function () { load(); });
+  $("#logout").addEventListener("click", function () {
+    if (!confirm("이 기기에서 비밀번호를 지울까요?")) return;
+    lsDel("passcode"); state.data = null; showGate("");
+  });
+  $("#who").addEventListener("click", function () {
+    ask("이름", "수정 기록에 남길 이름을 입력해 주세요.", lsGet("name") || "").then(function (v) { if (v) { lsSet("name", v); renderWho(); } });
+  });
+
+  // ---------- init ----------
+  try { var sl = JSON.parse(lsGet("list") || "null"); if (sl) state.list = Object.assign(state.list, sl, { q: "" }); } catch (e) {}
+  renderWho();
+  showTab(lsGet("tab") || "layout");
+  load();
+  setInterval(function () {
+    var ae = document.activeElement;
+    if (ae && /INPUT|SELECT|TEXTAREA/.test(ae.tagName)) return;
+    if (API && state.live && document.visibilityState === "visible" && !$("#editor").open && !$("#asker").open) load(true);
+  }, 120000);
+})();
+</script>
+</body>
+</html>
