@@ -272,7 +272,7 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
   "use strict";
   var CFG = window.MAILBOX_CONFIG || {};
   var API = (CFG.API_URL || "").trim();
-  var STATUSES = ["사용 중", "Inactive", "빈 칸"];
+  var STATUSES = ["Active", "Inactive", "빈 칸"];
   var CAB_ROWS = [
     { title: "일반 성도", cabs: ["왼쪽", "가운데", "오른쪽"] },
     { title: "새 캐비닛", cabs: ["새 캐비닛 1", "청년부"] }
@@ -314,10 +314,11 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
     var t = $("#toast"); t.textContent = msg; t.classList.add("show");
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
   }
-  function slots() { return (state.data && state.data.slots) || []; }
+  // 2026-12-28: "사용 중" 상태 이름을 "Active"로 바꿈. 예전 값이 남아 있어도 Active로 읽는다
+  function slots() { var a = (state.data && state.data.slots) || []; a.forEach(function (s) { if (s.status === "사용 중") s.status = "Active"; }); return a; }
   function findSlot(id) { var s = slots(); for (var i = 0; i < s.length; i++) if (s[i].id === id) return s[i]; return null; }
   function where(s) { return (/캐비닛/.test(s.cabinet) ? s.cabinet : s.cabinet + " 캐비닛") + " " + s.block + " 블록 " + s.row + "단 " + s.col + "열"; }
-  function statusPill(st) { return '<span class="pill ' + ({ "사용 중": "ok", "Inactive": "warn" }[st] || "") + '">' + esc(st) + "</span>"; }
+  function statusPill(st) { return '<span class="pill ' + ({ "Active": "ok", "Inactive": "warn" }[st] || "") + '">' + esc(st) + "</span>"; }
   function norm(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
   function matches(s, q) {
     if (!q) return true;
@@ -466,7 +467,7 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
         out.name = ""; out.old_id = "";
       }
       if (out.status !== "빈 칸" && !out.name) { toast("이름을 입력해 주세요"); return; }
-      if (out.status === "사용 중" && out.name && info.general) {
+      if (out.status === "Active" && out.name && info.general) {
         var sur = out.name.charAt(0), sr = seriesOf(sur);
         if (sr && sr !== s.series && !confirm("\"" + sur + "\"씨는 보통 " + sr + "번대입니다. 그래도 " + s.id + "번에 저장할까요?")) return;
       }
@@ -585,7 +586,7 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
           "<h3>" + esc(seriesLabel(k)) + "</h3>" +
           '<div class="meta">' + esc(info.cab) + " 캐비닛 " + info.block + " 블록 · " + x.total + "칸</div>" +
           '<div class="progress"><div style="width:' + (x.total ? Math.round((x.total - free) / x.total * 100) : 0) + "%;background:var(--s" + k + '-b)"></div></div>' +
-          '<div class="meta">사용 중 ' + x.used + " · Inactive " + x.inactive + " · 빈 칸 " + free + "</div>" +
+          '<div class="meta">Active ' + x.used + " · Inactive " + x.inactive + " · 빈 칸 " + free + "</div>" +
           '<div class="row">' + (warn ? '<span class="pill danger">남는 칸 ' + free + "칸 · 경계 재검토</span>" : '<span class="pill ok">남는 칸 ' + free + "칸</span>") +
           (x.firstEmpty ? '<button type="button" class="primary" data-assign="' + esc(x.firstEmpty.id) + '">' + esc(x.firstEmpty.id) + "번에 배정</button>" : '<span class="pill danger">빈 칸 없음</span>') +
           "</div></div>";
@@ -637,7 +638,7 @@ details.rules ul { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
     if (!t) return;
     if (t.dataset.tab) { showTab(t.dataset.tab); window.scrollTo(0, 0); }
     else if (t.dataset.slot) { var s = findSlot(t.dataset.slot); if (s) openSlot(s); }
-    else if (t.dataset.assign) { var s2 = findSlot(t.dataset.assign); if (s2) openSlot(s2, { status: "사용 중", note: "" }); }
+    else if (t.dataset.assign) { var s2 = findSlot(t.dataset.assign); if (s2) openSlot(s2, { status: "Active", note: "" }); }
     else if (t.id === "print") { window.print(); }
     else if (t.id === "csv") { downloadCsv(); }
   });
